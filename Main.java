@@ -30,17 +30,15 @@ public class Main {
         String line = "-----------------------------------------------------";// separador standar
         String choise;
         int counter = 1;
-        int unabalableBeforeSelected = 0;
         int selectedBook = 0;
 
         do {
-            Collections.sort(LibraryBooks, (b1, b2) -> Boolean.compare(b2.getAvailable(), b1.getAvailable()));
+            Collections.sort(LibraryBooks, (b1, b2) -> Boolean.compare(b2.getAvailable(), b1.getAvailable()));//true ones first
             System.err.println("WELCOME TO THE LIBRARY\nWho is there?\n1. Sofia\n2. Diego\n3. Lucia\n4. Salir");
             choise = scan.nextLine();
             switch (choise) {
                 case "1":// if user is Sofia this case is working corr for now.
                 counter = 1;
-                unabalableBeforeSelected = 0;
                     System.err.println(line + "\nWhat book do you want to check out?\n" + line);
                     for (Book book : LibraryBooks) {// show available books
                         if (book.getAvailable()) {
@@ -49,12 +47,7 @@ public class Main {
                         } // end if
                     } // end for each
                     selectedBook = scan.nextInt();
-                    for (int i = 0; i < selectedBook; i++) {// cheks if the array has unabalable books before the selected book
-                        if (!LibraryBooks.get(i).getAvailable()) {
-                            unabalableBeforeSelected++;
-                        } // end if
-                    } // end for
-                    selectedBook = selectedBook - 1 + unabalableBeforeSelected;
+                    selectedBook = selectedBook - 1;
                     System.err.println("You have selected: " + LibraryBooks.get((selectedBook)).getName() + "\nIs this correct? (Y)es, (N)o");
                     scan.nextLine();// buffer por tener un .nextInt() antes
                     if (scan.nextLine().contains("y")) {
@@ -68,7 +61,6 @@ public class Main {
                     }
                 case "2":// if user is diego
                     counter = 1;
-                    unabalableBeforeSelected = 0;
                     selectedBook = 0;
                     System.err.println(line + "\nWhat book do you want check?\n" + line + "\n1. Books Available\n2. Books Unavailable");
                 
@@ -83,13 +75,7 @@ public class Main {
                             } // end foreach
                             System.err.println(line + "\nWhat book do you want to check out?\n" + line);
                             selectedBook = scan.nextInt();
-                            for (int i = 0; i < selectedBook; i++) {// cheks if the array has unabalable books before the selected book
-                                if (!LibraryBooks.get(i).getAvailable()) {
-                                    unabalableBeforeSelected++;
-                                } // end if
-                            } // end for
-                            selectedBook = selectedBook - 1 + unabalableBeforeSelected;
-                            System.err.println(selectedBook + " . "+ unabalableBeforeSelected);
+                            selectedBook = selectedBook - 1;
                             System.err.println("You have selected: " + LibraryBooks.get((selectedBook)).getName() + "\nIs this correct? (Y)es, (N)o");
                             scan.nextLine();// buffer por tener un .nextInt() antes
                             if (scan.nextLine().contains("y")) {
@@ -103,6 +89,7 @@ public class Main {
                                 break;
                             }//end if else
                         case 2:
+                            Collections.sort(LibraryBooks, (b1, b2) -> Boolean.compare(b1.getAvailable(), b2.getAvailable()));//the false ones first
                             System.err.println(line + "\nThe books that are unavailable are:");
                             for (Book book : LibraryBooks) {// show available books
                                 if (!book.getAvailable()) {
@@ -110,15 +97,9 @@ public class Main {
                                     counter++;
                                 } // end if
                             } // end foreach
+
                             System.err.println(line + "\nWhat book do you want to make available?\n" + line);
-                            selectedBook = scan.nextInt();
-                            for (int i = 0; i < selectedBook; i++) {// cheks if the array has unabalable books before the selected book
-                                if (LibraryBooks.get(i).getAvailable()) {
-                                    unabalableBeforeSelected++;
-                                } // end if
-                            } // end for
-                            selectedBook = selectedBook - 1 + unabalableBeforeSelected;
-                            System.err.println(selectedBook + " . "+ unabalableBeforeSelected);
+                            selectedBook = scan.nextInt() - 1; //-1 por el index
                             System.err.println("You have selected: " + LibraryBooks.get((selectedBook)).getName() + "\nIs this correct? (Y)es, (N)o");
                             scan.nextLine();// buffer por tener un .nextInt() antes
                             if (scan.nextLine().contains("y")) {
@@ -137,6 +118,63 @@ public class Main {
                             break;
                     }// end switch
                 case "3":// if user is lucia
+                    counter = 1;
+                    selectedBook = 0;
+                    System.err.println(line + "\nWhat book do you want check?\n" + line + "\n1. Books Available\n2. Books Unavailable\n3. Reserve a book");
+                
+                    switch (scan.nextInt()) {
+                        case 1:
+                            System.err.println(line + "\nThe books that are available are:");
+                            for (Book book : LibraryBooks) {// show available books
+                                if (book.getAvailable()) {
+                                    System.err.println(counter + ". " + book.getName());
+                                    counter++;
+                                } // end if
+                            } // end foreach
+                            System.err.println(line + "\nWhat book do you want to check out?\n" + line);
+                            selectedBook = scan.nextInt();
+                            selectedBook = selectedBook - 1;
+                            System.err.println("You have selected: " + LibraryBooks.get((selectedBook)).getName() + "\nIs this correct? (Y)es, (N)o");
+                            scan.nextLine();// buffer por tener un .nextInt() antes
+                            if (scan.nextLine().contains("y")) {
+                                LibraryBooks.get(selectedBook).setavailable(false);
+                                System.err.println(line + "\n" + webAdminLucia.ShowUser());
+                                webAdminLucia.modifyAvailability(LibraryBooks.get((selectedBook)).getName(), false);
+                                scan.nextLine();//buffer
+                                break;
+                            } else {
+                                System.err.println("Please start the process again");
+                                break;
+                            }//end if else
+                        case 2:
+                            Collections.sort(LibraryBooks, (b1, b2) -> Boolean.compare(b1.getAvailable(), b2.getAvailable()));//the false ones first
+                            System.err.println(line + "\nThe books that are unavailable are:");
+                            for (Book book : LibraryBooks) {// show available books
+                                if (!book.getAvailable()) {
+                                    System.err.println(counter + ". " + book.getName());
+                                    counter++;
+                                } // end if
+                            } // end foreach
+
+                            System.err.println(line + "\nWhat book do you want to make available?\n" + line);
+                            selectedBook = scan.nextInt() - 1; //-1 por el index
+                            System.err.println("You have selected: " + LibraryBooks.get((selectedBook)).getName() + "\nIs this correct? (Y)es, (N)o");
+                            scan.nextLine();// buffer por tener un .nextInt() antes
+                            if (scan.nextLine().contains("y")) {
+                                LibraryBooks.get(selectedBook).setavailable(true);
+                                System.err.println(line + "\n" + webAdminLucia.ShowUser());
+                                webAdminLucia.modifyAvailability(LibraryBooks.get((selectedBook)).getName(), true);
+                                scan.nextLine();//buffer
+                                break;
+                            } else {
+                                System.err.println("Please start the process again");
+                                break;
+                            }//end if else
+
+                        default:
+                            System.err.println("You must select a valid answer");
+                            break;
+                    }// end switch
                 case "4":// we close the app
                     System.out.println("Exiting application.");
                     break;
@@ -144,15 +182,11 @@ public class Main {
                     System.err.println("Who is there?\n1. Sofia\n2. Diego\n3. Lucia\n4. Salir");
                     choise = "5";// decimos que se tiene que repetir el do
             }// end switch
-            System.err.println(choise);
         } while (!choise.equals("4"));
+        System.err.println("Thaks for visiting the library");
         scan.close(); // cerramos el scaner
         /*
-         * // return libAsDiego
-         * 
-         * System.err.println(line + "\n" + libAsDiego.ShowUser());
-         * libAsDiego.modifyAvailability("Cien años de soledad", false);
-         * 
+
          * // return webAdminLucia
          * System.err.println(line + "\n" + webAdminLucia.ShowUser());
          * webAdminLucia.reserveBook("Cien años de soledad");
