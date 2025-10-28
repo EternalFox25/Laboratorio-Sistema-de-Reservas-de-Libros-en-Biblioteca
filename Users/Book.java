@@ -43,7 +43,7 @@ public class Book {
     public boolean getAvailable(){
         return available;
     }
-    public void setavailable(boolean available){
+    public void setAvailable(boolean available){
         this.available = available;
     }
 }//ends public class Book

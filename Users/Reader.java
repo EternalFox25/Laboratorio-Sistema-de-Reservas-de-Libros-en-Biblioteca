@@ -19,7 +19,7 @@ public class Reader extends LibraryUser implements BookReserver {
         this.booksTaken = booksTaken;
     }
     public void reserveBook(String title){
-        System.err.println(super.getName() + " has reserved the book: " + title + ".");
+        System.err.println(super.getName() + " has checked out the book: " + title + ".");
     }
     
 }// end Reader
